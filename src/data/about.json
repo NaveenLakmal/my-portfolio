@@ -1,0 +1,49 @@
+{
+  "kicker": "About me",
+  "headlinePrefix": "Driven by insight, built on",
+  "headlineHighlight": "craft",
+  "introduction": "I'm a passionate Full Stack Developer who enjoys building practical, scalable, and user-friendly web applications. I focus on creating meaningful digital solutions using modern technologies.",
+  "workspaceImage": "/src/assets/images/about_developer_workspace_1796025245706.jpg",
+  "workspaceAlt": "Minimalist dark software development workstation with laptop displaying code",
+  "locationCard": {
+    "kicker": "Based in",
+    "city": "Sri Lanka",
+    "organization": "MobiOs Private Limited",
+    "role": "Trainee Software Engineer"
+  },
+  "experienceHighlight": {
+    "value": "~1 Year",
+    "label": "Hands-on industry experience",
+    "detail": "6 months Internship + 6 months Trainee period working on production healthcare management software."
+  },
+  "philosophy": {
+    "title": "Working Philosophy",
+    "body": "Write maintainable, readable code that serves real users. Whether structuring a React clinical workflow or tuning a relational query, clarity and reliability come first."
+  },
+  "careerGoals": {
+    "title": "Career Direction",
+    "body": "Growing deeper across full-stack software architecture, backend systems, database performance, and dependable deployment pipelines."
+  },
+  "interests": [
+    {
+      "id": "fullstack",
+      "title": "Full Stack Development",
+      "description": "End-to-end web engineering bridging responsive React frontends with structured backend services."
+    },
+    {
+      "id": "backend",
+      "title": "Backend Engineering",
+      "description": "Designing clean REST APIs, modular business logic, and reliable server-side workflows."
+    },
+    {
+      "id": "databases",
+      "title": "Database Management & Stored Procedures",
+      "description": "Relational schema design, query organization, and stored procedure workflows for data-intensive systems."
+    },
+    {
+      "id": "architecture",
+      "title": "Server Management, Deployment & Architecture",
+      "description": "Linux server operations, PM2 process management, hosting, and scalable software architecture."
+    }
+  ]
+}

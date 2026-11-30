@@ -1,0 +1,22 @@
+{
+  "kicker": "Get in touch",
+  "headlineLineOne": "Let's build something",
+  "headlineHighlight": "remarkable",
+  "headlineLineTwoSuffix": "together.",
+  "description": "Have a project idea, technical role, or engineering collaboration in mind? Reach out directly or compose a message below.",
+  "email": "TODO",
+  "location": "Sri Lanka",
+  "availability": "Available for full-stack roles & project collaborations",
+  "deliveryNotice": "Frontend validation is active. No backend email service is connected in this static portfolio version yet — once validated, you can copy your formatted inquiry to send directly once an email address is configured in src/data/contact.json.",
+  "formLabels": {
+    "name": "Your Name",
+    "namePlaceholder": "Jane Perera",
+    "email": "Email Address",
+    "emailPlaceholder": "jane@example.com",
+    "subject": "Subject",
+    "subjectPlaceholder": "Full Stack Project or Engineering Opportunity",
+    "message": "Message",
+    "messagePlaceholder": "Share a brief overview of your project, timeline, or how we can collaborate...",
+    "submitButton": "Validate & Prepare Message"
+  }
+}

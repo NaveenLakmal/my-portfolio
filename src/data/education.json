@@ -1,0 +1,16 @@
+{
+  "kicker": "Education",
+  "headlinePrefix": "Academic",
+  "headlineHighlight": "foundation",
+  "subtitle": "Formal undergraduate study in information technology paired with continuous hands-on production engineering.",
+  "institution": "University of Moratuwa",
+  "program": "Bachelor of Information Technology (BIT) – External Degree",
+  "status": "Second Year",
+  "location": "Sri Lanka",
+  "focusAreas": [
+    "Software Architecture",
+    "Database Management & Stored Procedures",
+    "Full Stack Web Engineering",
+    "Server Management & Deployment"
+  ]
+}

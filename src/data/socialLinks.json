@@ -1,0 +1,25 @@
+{
+  "links": [
+    {
+      "id": "github",
+      "label": "GitHub",
+      "handle": "TODO",
+      "url": "",
+      "icon": "Github"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "handle": "TODO",
+      "url": "",
+      "icon": "Linkedin"
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "handle": "TODO",
+      "url": "",
+      "icon": "Mail"
+    }
+  ]
+}

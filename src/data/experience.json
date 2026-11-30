@@ -1,0 +1,50 @@
+{
+  "kicker": "Career journey",
+  "headlinePrefix": "My engineering",
+  "headlineHighlight": "journey",
+  "summary": "Approximately 1 year of hands-on software engineering experience at MobiOs Private Limited, contributing to real-world healthcare management software alongside development and QA teams.",
+  "company": "MobiOs Private Limited",
+  "currentPosition": "Trainee Software Engineer",
+  "totalExperience": "~1 Year Total Experience",
+  "stages": [
+    {
+      "id": "internship",
+      "roman": "I",
+      "duration": "6 Months",
+      "role": "Software Engineering Intern",
+      "company": "MobiOs Private Limited",
+      "summary": "Built foundational production experience contributing to hospital management software interfaces and API integrations.",
+      "responsibilities": [
+        "React frontend development for clinical and administrative views",
+        "REST API integration across hospital workflow screens",
+        "Collaboration with senior engineers and QA team members"
+      ]
+    },
+    {
+      "id": "trainee",
+      "roman": "II",
+      "duration": "6 Months",
+      "role": "Trainee Software Engineer",
+      "company": "MobiOs Private Limited",
+      "summary": "Expanded ownership across multi-module healthcare management software, combining frontend engineering with backend and database tasks.",
+      "responsibilities": [
+        "Healthcare software development across active operational modules",
+        "Backend-related development and database-related functionality",
+        "QA support, bug resolution, and cross-team delivery workflows"
+      ]
+    },
+    {
+      "id": "focus",
+      "roman": "III",
+      "duration": "Core Practice",
+      "role": "Full Stack & Systems Focus",
+      "company": "Continuous Engineering Growth",
+      "summary": "Applying production lessons toward resilient backend engineering, stored procedures, server management, and clean software architecture.",
+      "responsibilities": [
+        "Relational database management and structured query design",
+        "Server management, deployment, and hosting practices",
+        "Building maintainable full-stack applications from concept to release"
+      ]
+    }
+  ]
+}

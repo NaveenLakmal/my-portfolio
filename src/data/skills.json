@@ -1,0 +1,65 @@
+{
+  "kicker": "Technical stack",
+  "headlinePrefix": "Discover the range of my",
+  "headlineHighlight": "skills",
+  "subtitle": "Practical technologies I use daily to design interfaces, engineer backend APIs, manage relational databases, and deploy reliable web software.",
+  "sideImage": "/src/assets/images/about_developer_workspace_1796025245706.jpg",
+  "sideImageAlt": "Dark developer workstation showing code editor",
+  "categories": [
+    {
+      "id": "frontend",
+      "title": "Frontend Development",
+      "description": "Building responsive, accessible interfaces with modern component architectures and predictable state management.",
+      "icon": "Layout",
+      "items": [
+        "React.js",
+        "JavaScript",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "Tailwind CSS",
+        "Material UI",
+        "Redux",
+        "Vite"
+      ]
+    },
+    {
+      "id": "backend",
+      "title": "Backend Engineering",
+      "description": "Structuring modular APIs, server-side business logic, and scalable integrations across Node.js and PHP ecosystems.",
+      "icon": "Server",
+      "items": [
+        "Node.js",
+        "NestJS",
+        "PHP",
+        "CodeIgniter 4",
+        "REST APIs"
+      ]
+    },
+    {
+      "id": "database",
+      "title": "Database Management",
+      "description": "Designing normalized schemas, writing reliable relational queries, and organizing stored procedure workflows.",
+      "icon": "Database",
+      "items": [
+        "MySQL",
+        "PostgreSQL",
+        "SQLite"
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "Tools & Infrastructure",
+      "description": "Version control, containerization, API verification, and Linux process management for dependable delivery.",
+      "icon": "Terminal",
+      "items": [
+        "Git",
+        "GitHub",
+        "Docker",
+        "Postman",
+        "Linux",
+        "PM2"
+      ]
+    }
+  ]
+}

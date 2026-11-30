@@ -1,0 +1,123 @@
+{
+  "kicker": "Selected work",
+  "headlinePrefix": "From challenge to",
+  "headlineHighlight": "production",
+  "subtitle": "Real-world applications spanning healthcare management systems, AI messaging automation, travel planning, OCR loyalty workflows, and transit administration.",
+  "items": [
+    {
+      "id": "medica-hms",
+      "index": "01",
+      "title": "Medica Hospital Management System",
+      "subtitle": "Enterprise Healthcare Workflows",
+      "category": "Full Stack",
+      "featured": true,
+      "description": "Healthcare management software with multiple modules including Reception, Clinic, Inward, Pediatric, and other hospital workflows.",
+      "highlights": [
+        "Multi-module React frontend structured around Reception, Clinic, Inward, and Pediatric clinical workflows",
+        "Centralized Redux state management paired with Material UI data interfaces",
+        "Seamless REST API integration supporting daily hospital staff operations and QA-verified releases"
+      ],
+      "technologies": ["React", "Material UI", "Redux", "Vite", "REST APIs"],
+      "image": "/src/assets/images/project_medica_hms_1796025247149.jpg",
+      "imageAlt": "Dark-mode hospital clinical workflow interface displayed on an ultrawide monitor",
+      "visualType": "image",
+      "githubUrl": "",
+      "liveUrl": ""
+    },
+    {
+      "id": "whatsapp-ai-chatbot",
+      "index": "02",
+      "title": "WhatsApp AI Chatbot",
+      "subtitle": "Conversational Automation",
+      "category": "AI & Automation",
+      "featured": false,
+      "description": "AI-powered WhatsApp automation and chatbot.",
+      "highlights": [
+        "Real-time WhatsApp session handling and message routing built with Node.js and Baileys",
+        "Intelligent contextual response generation powered by the Gemini API",
+        "Persistent conversation and operational records stored in MySQL"
+      ],
+      "technologies": ["Node.js", "Baileys", "MySQL", "Gemini API"],
+      "image": "/src/assets/images/project_whatsapp_chatbot_1796025247310.jpg",
+      "imageAlt": "Minimalist smartphone showing an automated dark-themed chat conversation flow",
+      "visualType": "image",
+      "githubUrl": "",
+      "liveUrl": ""
+    },
+    {
+      "id": "embitrail",
+      "index": "03",
+      "title": "EmbiTrail – Travel Planning Platform",
+      "subtitle": "Tourism & Route Intelligence",
+      "category": "Full Stack",
+      "featured": false,
+      "description": "Tourism and travel planning application.",
+      "highlights": [
+        "Type-safe React and TypeScript frontend paired with a Node.js and PostgreSQL backend",
+        "Interactive route planning and travel guidance powered by OpenRouteService",
+        "Destination weather insights integrated directly via the OpenWeather API"
+      ],
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Node.js",
+        "PostgreSQL",
+        "OpenRouteService",
+        "OpenWeather API"
+      ],
+      "image": "/src/assets/images/project_embitrail_travel_1796025248309.jpg",
+      "imageAlt": "Misty green Sri Lankan highland mountain ridge trail at dawn",
+      "visualType": "image",
+      "githubUrl": "",
+      "liveUrl": ""
+    },
+    {
+      "id": "food-court-rewards",
+      "index": "04",
+      "title": "Food Court Rewards System",
+      "subtitle": "OCR Bill Scanning & Loyalty",
+      "category": "Full Stack",
+      "featured": false,
+      "description": "Bill scanning and customer rewards management platform.",
+      "highlights": [
+        "Receipt capture workflow combining OCR extraction and image matching verification",
+        "Fast React, Vite, and Tailwind CSS interface tailored for customer reward tracking",
+        "Structured REST API communication for points validation and redemption management"
+      ],
+      "technologies": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "OCR",
+        "Image Matching",
+        "REST APIs"
+      ],
+      "image": "/src/assets/images/project_foodcourt_rewards_1796025249340.jpg",
+      "imageAlt": "Smartphone scanning a printed cafe receipt on a dark stone table",
+      "visualType": "image",
+      "githubUrl": "",
+      "liveUrl": ""
+    },
+    {
+      "id": "bus-seat-reservation",
+      "index": "05",
+      "title": "Bus Seat Reservation Admin Panel",
+      "subtitle": "Transit Fleet & Booking Operations",
+      "category": "Frontend",
+      "featured": false,
+      "description": "Administrative frontend for bus seat reservation management.",
+      "highlights": [
+        "Clean seat-layout administration interface for monitoring availability and bookings",
+        "Built with modular React and JavaScript components for responsive operational control",
+        "Integrated with backend REST APIs for schedule and reservation state synchronization"
+      ],
+      "technologies": ["React", "JavaScript", "REST APIs"],
+      "image": "",
+      "imageAlt": "Architectural seat layout interface for bus seat reservation management",
+      "visualType": "seat-map-graphic",
+      "githubUrl": "",
+      "liveUrl": ""
+    }
+  ]
+}
