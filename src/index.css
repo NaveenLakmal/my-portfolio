@@ -46,6 +46,7 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -56,40 +57,41 @@
 }
 
 .hero-radial-glow {
-  background: radial-gradient(
-    ellipse 52% 48% at 72% 14%,
-    rgba(176, 232, 24, 0.24) 0%,
-    rgba(112, 158, 12, 0.1) 42%,
-    rgba(5, 5, 5, 0) 76%
-  );
+  background: radial-gradient(ellipse 52% 48% at 72% 14%,
+      rgba(176, 232, 24, 0.24) 0%,
+      rgba(112, 158, 12, 0.1) 42%,
+      rgba(5, 5, 5, 0) 76%);
 }
 
 .section-olive-card {
-  background: linear-gradient(
-    152deg,
-    rgba(166, 224, 24, 0.17) 0%,
-    rgba(30, 40, 12, 0.55) 38%,
-    #111310 78%
-  );
+  background: linear-gradient(152deg,
+      rgba(166, 224, 24, 0.17) 0%,
+      rgba(30, 40, 12, 0.55) 38%,
+      #111310 78%);
 }
 
 .contact-cta-canvas {
-  background: radial-gradient(
-      ellipse 72% 70% at 50% 108%,
+  background: radial-gradient(ellipse 72% 70% at 50% 108%,
       rgba(155, 214, 18, 0.34) 0%,
       rgba(74, 108, 9, 0.2) 44%,
-      rgba(14, 16, 12, 0.96) 80%
-    ),
+      rgba(14, 16, 12, 0.96) 80%),
     #0c0e0a;
 }
 
 .footer-lime-canvas {
-  background: linear-gradient(
-    180deg,
-    #4c6e0a 0%,
-    #243506 34%,
-    #101608 72%,
-    #0a0c08 100%
+  background: linear-gradient(180deg,
+      #4c6e0a 0%,
+      #243506 34%,
+      #101608 72%,
+      #0a0c08 100%);
+}
+
+.skills-glow {
+  background: radial-gradient(
+    ellipse 75% 62% at 50% 100%,
+    rgba(120, 178, 10, 0.42) 0%,
+    rgba(62, 94, 6, 0.24) 46%,
+    rgba(5, 5, 5, 0) 80%
   );
 }
 
