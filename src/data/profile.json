@@ -13,18 +13,46 @@
   },
   "heroIntro": "I build modern web applications and practical digital solutions with a passion for clean code, scalable systems, and continuous learning.",
   "heroQuote": "Practical software starts with clean architecture, thoughtful user interfaces, and reliable data foundations.",
-  "portraitImage": "/src/assets/images/hero_developer_portrait_1796025244563.jpg",
+  "portraitImage": "/src/assets/images/naveen_image_gemini2.jpeg",
   "portraitAlt": "Editorial studio portrait of Naveen Lakmal, Full Stack Developer",
   "cvUrl": "",
   "cvPlaceholderNote": "CV download link is configurable via cvUrl in src/data/profile.json.",
   "sealLabel": "FULL STACK DEVELOPER • SRI LANKA •",
   "navigation": [
-    { "id": "home", "label": "Home", "href": "#home" },
-    { "id": "about", "label": "About", "href": "#about" },
-    { "id": "experience", "label": "Experience", "href": "#experience" },
-    { "id": "projects", "label": "Projects", "href": "#projects" },
-    { "id": "skills", "label": "Skills", "href": "#skills" },
-    { "id": "education", "label": "Education", "href": "#education" },
-    { "id": "contact", "label": "Contact", "href": "#contact" }
+    {
+      "id": "home",
+      "label": "Home",
+      "href": "#home"
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "href": "#about"
+    },
+    {
+      "id": "experience",
+      "label": "Experience",
+      "href": "#experience"
+    },
+    {
+      "id": "projects",
+      "label": "Projects",
+      "href": "#projects"
+    },
+    {
+      "id": "skills",
+      "label": "Skills",
+      "href": "#skills"
+    },
+    {
+      "id": "education",
+      "label": "Education",
+      "href": "#education"
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "href": "#contact"
+    }
   ]
 }
