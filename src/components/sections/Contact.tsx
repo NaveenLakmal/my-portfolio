@@ -23,6 +23,7 @@ import {
 } from '../../utils/portfolioLogic';
 import Button from '../common/Button';
 import { Reveal } from '../common/MotionPrimitives';
+import WhatsAppChat from './WhatsAppChat';
 
 const INITIAL_VALUES: ContactFormValues = {
   name: '',
@@ -95,11 +96,10 @@ export default function Contact() {
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         <Reveal>
-          <div className="rounded-3xl border border-[#C8FF24]/20 contact-cta-canvas p-6 sm:p-10 lg:p-14">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-              {/* Left Editorial CTA Column */}
-              <div className="lg:col-span-5 flex flex-col justify-between gap-8">
-                <div>
+          <div className="rounded-3xl border border-[#C8FF24]/20 contact-cta-canvas p-5 sm:p-10 lg:p-12">
+            {/* Top Editorial CTA + Direct Contact Details */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end pb-8 sm:pb-10 border-b border-white/10">
+              <div className="lg:col-span-7">
                   <div className="inline-flex items-center gap-2.5 text-sm text-[#D4D7D0] mb-4">
                     <StatusDot />
                     <span>{contactData.kicker}</span>
@@ -113,13 +113,14 @@ export default function Contact() {
                     {contactData.headlineLineTwoSuffix}
                   </h2>
 
-                  <p className="mt-5 text-sm sm:text-[15px] leading-relaxed text-[#BCC4B2]">
+                  <p className="mt-4 text-sm sm:text-[15px] leading-relaxed text-[#BCC4B2] max-w-2xl">
                     {contactData.description}
                   </p>
-                </div>
+              </div>
 
-                {/* Direct Contact Details */}
-                <div className="space-y-3.5 pt-6 border-t border-white/12">
+              {/* Direct Contact Details */}
+              <div className="lg:col-span-5 flex flex-col gap-4 lg:items-end">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5 w-full lg:max-w-[385px]">
                   <div className="flex items-center gap-3.5 text-sm">
                     <span className="w-10 h-10 rounded-lg border border-white/12 bg-black/40 text-[#C8FF24] flex items-center justify-center shrink-0">
                       <Mail className="w-4 h-4" aria-hidden="true" />
@@ -147,7 +148,9 @@ export default function Contact() {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 w-full lg:max-w-[385px] pt-1">
                     {githubLink && (
                       <a
                         href={
@@ -203,11 +206,27 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Right Validated Contact Form */}
+            {/* Dual Interactive Channels: Send Email UI + WhatsApp Mobile Chat UI */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start pt-8 sm:pt-10">
+              {/* Left Validated Contact Email Form */}
               <div
                 id="contact-form"
                 className="lg:col-span-7 rounded-2xl border border-white/12 bg-[#0a0c09]/92 p-6 sm:p-8"
               >
+                <div className="flex items-center gap-2.5 pb-5 mb-6 border-b border-white/8">
+                  <span className="w-8 h-8 rounded-lg bg-[#C8FF24]/12 border border-[#C8FF24]/25 text-[#C8FF24] flex items-center justify-center shrink-0">
+                    <Mail className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="font-display text-base font-semibold text-white leading-tight">
+                      Send an Email
+                    </h3>
+                    <p className="text-xs text-[#8A8F85]">
+                      Structured project brief or role inquiry
+                    </p>
+                  </div>
+                </div>
+
                 {preparedInquiry ? (
                   <div
                     role="status"
@@ -439,6 +458,11 @@ export default function Contact() {
                     </div>
                   </form>
                 )}
+              </div>
+
+              {/* Right Interactive WhatsApp Mobile Chat Clone */}
+              <div className="lg:col-span-5 flex flex-col items-center lg:items-end">
+                <WhatsAppChat />
               </div>
             </div>
           </div>
