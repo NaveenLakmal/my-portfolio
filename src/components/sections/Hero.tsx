@@ -205,7 +205,7 @@ export default function Hero() {
             className="lg:col-span-5 flex flex-col justify-between"
           >
             <div className="rounded-3xl overflow-hidden border border-white/12 bg-[#111310] flex flex-col shadow-[0_24px_70px_rgba(0,0,0,0.65)]">
-              <div className="relative h-[340px] sm:h-[390px] lg:h-[385px] overflow-hidden bg-[#141712]">
+              <div className="relative h-[340px] sm:h-[390px] lg:h-[380px] overflow-hidden bg-[#141712]">
                 <FallbackImage
                   src={profileData.portraitImage}
                   alt={profileData.portraitAlt}
@@ -214,19 +214,31 @@ export default function Hero() {
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/45 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#111310]/75 to-transparent"
                 />
               </div>
 
-              <div className="bg-[#F5F7F2] text-[#0A0C08] p-5 sm:p-6">
-                <p className="font-display text-[15px] sm:text-base font-medium leading-[1.45] tracking-[-0.015em] text-[#0D100B]">
+              <div className="section-olive-card border-t border-[#C8FF24]/20 p-5 sm:p-6">
+                <p className="font-display text-[15px] sm:text-base font-medium leading-[1.48] tracking-[-0.015em] text-[#EFF2EB]">
                   &ldquo;{profileData.heroQuote}&rdquo;
                 </p>
-                <div className="mt-3.5 pt-3 border-t border-black/10 flex items-center justify-between gap-3 text-xs">
-                  <span className="font-semibold text-[#050505]">
+                <div className="mt-4 pt-3.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
+                  <span className="font-display text-sm sm:text-[15px] font-semibold tracking-[-0.01em] text-white">
                     {profileData.name}
                   </span>
-                  <span className="text-[#4B5247]">{profileData.company}</span>
+                  <div className="inline-flex items-center gap-2.5 min-w-0">
+                    <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white p-1 shrink-0 flex items-center justify-center overflow-hidden border border-white/15 shadow-sm">
+                      <img
+                        src={profileData.companyLogo}
+                        alt={`${profileData.company} logo`}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-contain select-none"
+                      />
+                    </span>
+                    <span className="text-sm sm:text-[15px] font-medium text-[#D8DDD3] leading-tight">
+                      {profileData.company}
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
