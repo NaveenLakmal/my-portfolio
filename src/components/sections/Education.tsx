@@ -1,15 +1,53 @@
-import { useRef } from 'react';
-import { Award, BookOpen, Calendar, GraduationCap, Wrench } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { BookOpen, Calendar, GraduationCap, Wrench } from 'lucide-react';
 import educationData from '../../data/education.json';
 import { useEducationTimeline } from '../../hooks/useEducationTimeline';
 import SectionHeading from '../common/SectionHeading';
 import StatusDot from '../common/StatusDot';
 import { Reveal } from '../common/MotionPrimitives';
 
-const MILESTONE_ICONS = {
-  Award,
-  GraduationCap,
-};
+interface InstitutionLogoBadgeProps {
+  src: string;
+  institution: string;
+  fit: 'contain' | 'cover';
+  decorative?: boolean;
+  className: string;
+}
+
+function InstitutionLogoBadge({
+  src,
+  institution,
+  fit,
+  decorative = false,
+  className,
+}: InstitutionLogoBadgeProps) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed || !src) {
+    return (
+      <div className={className} aria-hidden={decorative || undefined}>
+        <GraduationCap
+          className="w-5 h-5 text-[#111310]"
+          aria-hidden="true"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className={className} aria-hidden={decorative || undefined}>
+      <img
+        src={src}
+        alt={decorative ? '' : `${institution} logo`}
+        onError={() => setFailed(true)}
+        referrerPolicy="no-referrer"
+        className={`w-full h-full select-none ${
+          fit === 'cover' ? 'object-cover object-center' : 'object-contain'
+        }`}
+      />
+    </div>
+  );
+}
 
 export default function Education() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -51,28 +89,36 @@ export default function Education() {
 
           <ol className="relative space-y-10 lg:space-y-14">
             {educationData.items.map((item, index) => {
-              const Icon =
-                MILESTONE_ICONS[item.icon as keyof typeof MILESTONE_ICONS] ??
-                GraduationCap;
               const isLeftCard = index % 2 === 0;
+              const logoFit: 'contain' | 'cover' =
+                item.logoFit === 'cover' ? 'cover' : 'contain';
+              const isCoverLogo = logoFit === 'cover';
 
               return (
                 <li
                   key={item.id}
                   data-edu-item
-                  className="relative grid grid-cols-1 lg:grid-cols-2 lg:gap-16 items-start pl-14 sm:pl-16 lg:pl-0"
+                  className="relative grid grid-cols-1 lg:grid-cols-2 lg:gap-16 items-start pl-16 sm:pl-[4.5rem] lg:pl-0"
                 >
-                  {/* Synchronized milestone marker positioned directly on the spine */}
+                  {/* Synchronized institution logo marker positioned directly on the spine */}
                   <div
                     data-edu-marker
                     aria-hidden="true"
-                    className={`absolute left-5 sm:left-6 lg:left-1/2 top-6 -translate-x-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center transition-shadow duration-300 ${
+                    className={`absolute left-5 sm:left-6 lg:left-1/2 top-6 -translate-x-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center overflow-hidden transition-shadow duration-300 ${
+                      isCoverLogo ? 'bg-[#60000d] p-0' : 'bg-white p-1.5'
+                    } ${
                       item.isCurrent
-                        ? 'bg-[#C8FF24] text-[#050505] shadow-[0_0_24px_rgba(200,255,36,0.38)]'
-                        : 'bg-[#111310] text-[#C8FF24] border border-[#C8FF24]/55 shadow-[0_0_18px_rgba(200,255,36,0.16)]'
+                        ? 'ring-2 ring-[#C8FF24] shadow-[0_0_24px_rgba(200,255,36,0.45)]'
+                        : 'border border-[#C8FF24]/55 shadow-[0_0_18px_rgba(200,255,36,0.18)]'
                     }`}
                   >
-                    <Icon className="w-5 h-5 stroke-[2]" />
+                    <InstitutionLogoBadge
+                      src={item.logo}
+                      institution={item.institution}
+                      fit={logoFit}
+                      decorative
+                      className="w-full h-full flex items-center justify-center"
+                    />
                   </div>
 
                   {/* Opposite-side milestone date & status anchor on desktop */}
@@ -120,30 +166,52 @@ export default function Education() {
                         : 'bg-[#111310] border-white/10 hover:border-[#C8FF24]/40'
                     }`}
                   >
-                    {/* Top meta row (shows duration cleanly on mobile/tablet and milestone step everywhere) */}
+                    {/* Top meta row (shows duration cleanly on mobile/tablet and status everywhere) */}
                     <div
                       data-edu-stagger
                       className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-white/8"
                     >
                       <div className="inline-flex items-center gap-2 text-xs font-mono tabular-nums text-[#C8FF24]">
-                        <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <Calendar
+                          className="w-3.5 h-3.5 shrink-0"
+                          aria-hidden="true"
+                        />
                         <span>{item.duration}</span>
                       </div>
 
                       <div className="inline-flex items-center gap-2 text-xs text-[#D4D7D0]">
                         {item.isCurrent && <StatusDot />}
-                        <span>{item.statusLabel}</span>
+                        <span
+                          className={
+                            item.isCurrent
+                              ? 'font-medium text-[#C8FF24]'
+                              : undefined
+                          }
+                        >
+                          {item.statusLabel}
+                        </span>
                       </div>
                     </div>
 
-                    {/* Institution & Qualification Title */}
-                    <div data-edu-stagger>
-                      <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] leading-snug text-white group-hover:text-[#C8FF24] transition-colors duration-200">
-                        {item.institution}
-                      </h3>
-                      <p className="mt-2 text-sm sm:text-base font-medium text-[#E2E8DA] leading-relaxed">
-                        {item.qualification}
-                      </p>
+                    {/* Institution Logo + Institution Name & Qualification Title (matching Work Experience cards) */}
+                    <div data-edu-stagger className="flex items-start gap-4">
+                      <InstitutionLogoBadge
+                        src={item.logo}
+                        institution={item.institution}
+                        fit={logoFit}
+                        className={`w-14 h-14 sm:w-16 sm:h-16 rounded-xl shrink-0 flex items-center justify-center overflow-hidden border border-white/15 shadow-[0_6px_18px_rgba(0,0,0,0.35)] ${
+                          isCoverLogo ? 'bg-[#60000d] p-0' : 'bg-white p-1.5'
+                        }`}
+                      />
+
+                      <div className="min-w-0 flex-1">
+                        <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] leading-snug text-white group-hover:text-[#C8FF24] transition-colors duration-200">
+                          {item.institution}
+                        </h3>
+                        <p className="mt-1.5 text-sm sm:text-base font-medium text-[#E2E8DA] leading-relaxed">
+                          {item.qualification}
+                        </p>
+                      </div>
                     </div>
 
                     {/* Verbatim summary when present */}

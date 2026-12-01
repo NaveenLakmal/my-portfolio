@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import profileData from '../data/profile.json';
-import aboutData from '../data/about.json';
 import experienceData from '../data/experience.json';
 import projectsData from '../data/projects.json';
 import skillsData from '../data/skills.json';
@@ -102,18 +101,81 @@ test('JSON content files contain required authentic Naveen Lakmal details withou
   assert.equal(profileData.name, 'Naveen Lakmal');
   assert.equal(profileData.title, 'Full Stack Developer');
   assert.equal(profileData.company, 'MobiOs Private Limited');
-  assert.equal(aboutData.locationCard.city, 'Sri Lanka');
-  assert.equal(experienceData.company, 'MobiOs Private Limited');
+  assert.equal(profileData.location, 'Sri Lanka');
+  assert.deepEqual(
+    profileData.navigation.map((item) => item.id),
+    ['home', 'skills', 'experience', 'projects', 'education', 'contact'],
+  );
+  assert.equal(experienceData.company, 'mobiOs Private Limited');
+  assert.equal(experienceData.items.length, 5);
+  assert.equal(experienceData.items[0].role, 'Associate Software Engineer');
+  assert.equal(experienceData.items[0].company, 'mobiOs Private Limited');
+  assert.equal(experienceData.items[0].period, 'Mar 2026 - Present');
+  assert.equal(experienceData.items[0].isCurrent, true);
+  assert.equal(
+    experienceData.items[0].logo,
+    '/assets/aistudio/mobi_os_image_1d306b88.jpeg',
+  );
+  assert.equal(experienceData.items[1].role, 'Software Engineering Trainee');
+  assert.equal(experienceData.items[1].period, 'Sep 2025 - Mar 2026');
+  assert.equal(
+    experienceData.items[1].logo,
+    '/assets/aistudio/mobi_os_image_1d306b88.jpeg',
+  );
+  assert.equal(experienceData.items[2].role, 'Software Engineer Intern');
+  assert.equal(experienceData.items[2].period, 'Mar 2025 - Oct 2025');
+  assert.equal(
+    experienceData.items[2].logo,
+    '/assets/aistudio/mobi_os_image_1d306b88.jpeg',
+  );
+  assert.equal(experienceData.items[3].role, 'Quality Assurance Trainee');
+  assert.equal(
+    experienceData.items[3].company,
+    'Institute of Bankers of Sri Lanka - IBSL',
+  );
+  assert.equal(experienceData.items[3].period, 'Dec 2024 - Mar 2025');
+  assert.equal(
+    experienceData.items[3].logo,
+    '/assets/aistudio/ibsl_logo_25b534f5.jpeg',
+  );
+  assert.equal(experienceData.items[4].role, 'Software Engineering Trainee');
+  assert.equal(experienceData.items[4].company, 'RedCode Solution');
+  assert.equal(experienceData.items[4].period, 'Apr 2024 - Nov 2024');
+  assert.equal(
+    experienceData.items[4].logo,
+    '/assets/aistudio/redcode_logo_cb52ab49.jpeg',
+  );
   assert.equal(projectsData.items.length, 5);
   assert.equal(skillsData.categories.length, 4);
-  assert.equal(educationData.items.length, 2);
+  assert.equal(educationData.items.length, 3);
+  assert.equal(educationData.items[0].institution, 'University of Moratuwa');
+  assert.equal(educationData.items[0].duration, 'Dec 2024 – Jan 2028');
   assert.equal(
-    educationData.items[0].institution,
+    educationData.items[0].logo,
+    '/assets/aistudio/University_of_Moratuwa_logo_0ac4e4ea.png',
+  );
+  assert.equal(
+    educationData.items[1].institution,
     'Institute of Computer Engineering Technology (Pvt) Ltd',
   );
-  assert.equal(educationData.items[0].duration, 'Jun 2023 – Jan 2024');
-  assert.equal(educationData.items[1].institution, 'University of Moratuwa');
-  assert.equal(educationData.items[1].duration, 'Dec 2024 – Jan 2028');
+  assert.equal(educationData.items[1].duration, 'Jun 2023 – Jan 2024');
+  assert.equal(
+    educationData.items[1].logo,
+    '/assets/aistudio/icet_logo_160810c6.png',
+  );
+  assert.equal(
+    educationData.items[2].institution,
+    'R/EMB/Chandrikawewa Jayanthi maha viddayalaya',
+  );
+  assert.equal(
+    educationData.items[2].qualification,
+    'Advanced Level, Engineering technology',
+  );
+  assert.equal(educationData.items[2].duration, 'Jan 2020 – Jan 2023');
+  assert.equal(
+    educationData.items[2].logo,
+    '/assets/aistudio/jmv_logo_371d527a.jpeg',
+  );
   assert.equal(contactData.email, 'lakmalnaveen28@gmail.com');
   assert.ok(socialLinksData.links.length >= 3);
 });

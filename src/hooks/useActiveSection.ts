@@ -23,7 +23,7 @@ export function useActiveSection(sectionIds: string[]): string {
 
       let current = sectionIds[0] ?? 'home';
       for (const el of elements) {
-        if (el.offsetTop - offset <= scrollY) {
+        if (el.getBoundingClientRect().top <= offset) {
           current = el.id;
         }
       }

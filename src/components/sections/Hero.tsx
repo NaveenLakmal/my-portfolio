@@ -171,8 +171,8 @@ export default function Hero() {
 
               {/* Signature circular neon-lime seal inspired by the reference hero */}
               <a
-                href="#about"
-                aria-label="Scroll to About Naveen Lakmal"
+                href="#skills"
+                aria-label="Scroll to Skills"
                 className="group relative w-[88px] h-[88px] rounded-full bg-[#C8FF24] text-[#050505] flex items-center justify-center shrink-0 shadow-[0_12px_36px_rgba(200,255,36,0.22)] hover:scale-[1.04] transition-transform duration-200"
               >
                 <svg

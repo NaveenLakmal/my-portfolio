@@ -2,15 +2,34 @@
   "kicker": "Education",
   "headlinePrefix": "Academic",
   "headlineHighlight": "foundation",
-  "subtitle": "Formal software engineering diploma training and ongoing undergraduate study in information technology.",
+  "subtitle": "Undergraduate study in information technology, software engineering diploma training, and Advanced Level education in engineering technology.",
   "items": [
     {
-      "id": "icet-hdse",
+      "id": "uom-bit",
       "step": "01",
+      "duration": "Dec 2024 – Jan 2028",
+      "statusLabel": "Second Year · External Undergraduate",
+      "isCurrent": true,
+      "logo": "/assets/aistudio/University_of_Moratuwa_logo_0ac4e4ea.png",
+      "logoFit": "contain",
+      "institution": "University of Moratuwa",
+      "qualification": "Bachelor of Information Technology (BIT), Information Technology",
+      "description": "Currently pursuing the Bachelor of Information Technology (BIT) degree as an External Undergraduate at the University of Moratuwa.",
+      "activities": [
+        "Software Development",
+        "Web Development",
+        "Self-learning"
+      ],
+      "skills": []
+    },
+    {
+      "id": "icet-hdse",
+      "step": "02",
       "duration": "Jun 2023 – Jan 2024",
       "statusLabel": "Completed",
       "isCurrent": false,
-      "icon": "Award",
+      "logo": "/assets/aistudio/icet_logo_160810c6.png",
+      "logoFit": "contain",
       "institution": "Institute of Computer Engineering Technology (Pvt) Ltd",
       "qualification": "Higher Diploma in Software Engineering, Software Engineering",
       "description": "",
@@ -22,20 +41,17 @@
       ]
     },
     {
-      "id": "uom-bit",
-      "step": "02",
-      "duration": "Dec 2024 – Jan 2028",
-      "statusLabel": "Second Year · External Undergraduate",
-      "isCurrent": true,
-      "icon": "GraduationCap",
-      "institution": "University of Moratuwa",
-      "qualification": "Bachelor of Information Technology (BIT), Information Technology",
-      "description": "Currently pursuing the Bachelor of Information Technology (BIT) degree as an External Undergraduate at the University of Moratuwa.",
-      "activities": [
-        "Software Development",
-        "Web Development",
-        "Self-learning"
-      ],
+      "id": "jmv-al",
+      "step": "03",
+      "duration": "Jan 2020 – Jan 2023",
+      "statusLabel": "Completed",
+      "isCurrent": false,
+      "logo": "/assets/aistudio/jmv_logo_371d527a.jpeg",
+      "logoFit": "cover",
+      "institution": "R/EMB/Chandrikawewa Jayanthi maha viddayalaya",
+      "qualification": "Advanced Level, Engineering technology",
+      "description": "",
+      "activities": [],
       "skills": []
     }
   ]
