@@ -2,15 +2,41 @@
   "kicker": "Education",
   "headlinePrefix": "Academic",
   "headlineHighlight": "foundation",
-  "subtitle": "Formal undergraduate study in information technology paired with continuous hands-on production engineering.",
-  "institution": "University of Moratuwa",
-  "program": "Bachelor of Information Technology (BIT) – External Degree",
-  "status": "Second Year",
-  "location": "Sri Lanka",
-  "focusAreas": [
-    "Software Architecture",
-    "Database Management & Stored Procedures",
-    "Full Stack Web Engineering",
-    "Server Management & Deployment"
+  "subtitle": "Formal software engineering diploma training and ongoing undergraduate study in information technology.",
+  "items": [
+    {
+      "id": "icet-hdse",
+      "step": "01",
+      "duration": "Jun 2023 – Jan 2024",
+      "statusLabel": "Completed",
+      "isCurrent": false,
+      "icon": "Award",
+      "institution": "Institute of Computer Engineering Technology (Pvt) Ltd",
+      "qualification": "Higher Diploma in Software Engineering, Software Engineering",
+      "description": "",
+      "activities": [],
+      "skills": [
+        "Bootstrap (Framework)",
+        "JavaScript",
+        "+8 skills"
+      ]
+    },
+    {
+      "id": "uom-bit",
+      "step": "02",
+      "duration": "Dec 2024 – Jan 2028",
+      "statusLabel": "Second Year · External Undergraduate",
+      "isCurrent": true,
+      "icon": "GraduationCap",
+      "institution": "University of Moratuwa",
+      "qualification": "Bachelor of Information Technology (BIT), Information Technology",
+      "description": "Currently pursuing the Bachelor of Information Technology (BIT) degree as an External Undergraduate at the University of Moratuwa.",
+      "activities": [
+        "Software Development",
+        "Web Development",
+        "Self-learning"
+      ],
+      "skills": []
+    }
   ]
 }

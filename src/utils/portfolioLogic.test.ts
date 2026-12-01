@@ -106,8 +106,14 @@ test('JSON content files contain required authentic Naveen Lakmal details withou
   assert.equal(experienceData.company, 'MobiOs Private Limited');
   assert.equal(projectsData.items.length, 5);
   assert.equal(skillsData.categories.length, 4);
-  assert.equal(educationData.institution, 'University of Moratuwa');
-  assert.equal(educationData.status, 'Second Year');
+  assert.equal(educationData.items.length, 2);
+  assert.equal(
+    educationData.items[0].institution,
+    'Institute of Computer Engineering Technology (Pvt) Ltd',
+  );
+  assert.equal(educationData.items[0].duration, 'Jun 2023 – Jan 2024');
+  assert.equal(educationData.items[1].institution, 'University of Moratuwa');
+  assert.equal(educationData.items[1].duration, 'Dec 2024 – Jan 2028');
   assert.equal(contactData.email, 'lakmalnaveen28@gmail.com');
   assert.ok(socialLinksData.links.length >= 3);
 });
