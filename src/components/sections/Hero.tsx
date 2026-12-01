@@ -1,4 +1,4 @@
-import { Code2, Download, Github, Linkedin, MapPin } from 'lucide-react';
+import { Code2, Github, Linkedin, Mail } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import profileData from '../../data/profile.json';
 import socialLinksData from '../../data/socialLinks.json';
@@ -6,16 +6,13 @@ import { isConfiguredUrl } from '../../utils/portfolioLogic';
 import { EDITORIAL_EASE } from '../common/MotionPrimitives';
 import Button from '../common/Button';
 import FallbackImage from '../common/FallbackImage';
+import StatusDot from '../common/StatusDot';
 
-interface HeroProps {
-  onCvAction: () => void;
-}
-
-export default function Hero({ onCvAction }: HeroProps) {
+export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
-  const hasCvUrl = isConfiguredUrl(profileData.cvUrl);
   const githubLink = socialLinksData.links.find((l) => l.id === 'github');
   const linkedinLink = socialLinksData.links.find((l) => l.id === 'linkedin');
+  const emailLink = socialLinksData.links.find((l) => l.id === 'email');
 
   const entrance = (delay: number) =>
     shouldReduceMotion
@@ -52,10 +49,10 @@ export default function Hero({ onCvAction }: HeroProps) {
         {/* Top editorial utility strip above main split */}
         <motion.div
           {...entrance(0.02)}
-          className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 pb-5 border-b border-white/8 mb-8 sm:mb-9"
+          className="flex items-center pb-5 border-b border-white/8 mb-8 sm:mb-9"
         >
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm text-[#D4D7D0]">
-            <span className="w-1.5 h-1.5 bg-[#C8FF24] shrink-0" aria-hidden="true" />
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm sm:text-base text-[#D4D7D0]">
+            <StatusDot />
             <span className="font-medium text-white whitespace-nowrap">
               {profileData.title}
             </span>
@@ -64,22 +61,6 @@ export default function Hero({ onCvAction }: HeroProps) {
             </span>
             <span className="text-[#9BA096]">
               {profileData.currentRole} at {profileData.company}
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-[#D4D7D0]">
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-              <MapPin
-                className="w-3.5 h-3.5 text-[#C8FF24] shrink-0"
-                aria-hidden="true"
-              />
-              <span>{profileData.location}</span>
-            </span>
-            <span className="text-white/25" aria-hidden="true">
-              ·
-            </span>
-            <span className="text-[#C8FF24] font-medium">
-              {profileData.availabilityText}
             </span>
           </div>
         </motion.div>
@@ -119,26 +100,6 @@ export default function Hero({ onCvAction }: HeroProps) {
                 <Button href="#contact" variant="outline" size="lg" showArrow>
                   Let&apos;s Connect
                 </Button>
-                {hasCvUrl ? (
-                  <Button
-                    href={profileData.cvUrl}
-                    download
-                    variant="subtle"
-                    size="lg"
-                    icon={<Download className="w-4 h-4" aria-hidden="true" />}
-                  >
-                    Download CV
-                  </Button>
-                ) : (
-                  <Button
-                    onClick={onCvAction}
-                    variant="subtle"
-                    size="lg"
-                    icon={<Download className="w-4 h-4" aria-hidden="true" />}
-                  >
-                    Download CV
-                  </Button>
-                )}
               </motion.div>
             </div>
 
@@ -147,56 +108,65 @@ export default function Hero({ onCvAction }: HeroProps) {
               {...entrance(0.32)}
               className="flex flex-wrap items-end justify-between gap-6 pt-6 border-t border-white/8"
             >
-              <div className="flex flex-wrap items-center gap-4">
-                <span className="text-xs text-[#8A8F85]">Connect</span>
-                <div className="flex items-center gap-2.5">
-                  {githubLink && (
-                    <a
-                      href={
-                        isConfiguredUrl(githubLink.url)
-                          ? githubLink.url
-                          : '#contact'
-                      }
-                      target={
-                        isConfiguredUrl(githubLink.url) ? '_blank' : undefined
-                      }
-                      rel={
-                        isConfiguredUrl(githubLink.url)
-                          ? 'noreferrer'
-                          : undefined
-                      }
-                      aria-label="GitHub profile"
-                      className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-md border border-white/12 bg-[#111310] text-xs font-medium text-[#D4D7D0] hover:border-[#C8FF24]/60 hover:text-[#C8FF24] transition-colors"
-                    >
-                      <Github className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>GitHub</span>
-                    </a>
-                  )}
-                  {linkedinLink && (
-                    <a
-                      href={
-                        isConfiguredUrl(linkedinLink.url)
-                          ? linkedinLink.url
-                          : '#contact'
-                      }
-                      target={
-                        isConfiguredUrl(linkedinLink.url)
-                          ? '_blank'
-                          : undefined
-                      }
-                      rel={
-                        isConfiguredUrl(linkedinLink.url)
-                          ? 'noreferrer'
-                          : undefined
-                      }
-                      aria-label="LinkedIn profile"
-                      className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-md border border-white/12 bg-[#111310] text-xs font-medium text-[#D4D7D0] hover:border-[#C8FF24]/60 hover:text-[#C8FF24] transition-colors"
-                    >
-                      <Linkedin className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>LinkedIn</span>
-                    </a>
-                  )}
-                </div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                {githubLink && (
+                  <a
+                    href={
+                      isConfiguredUrl(githubLink.url)
+                        ? githubLink.url
+                        : '#contact'
+                    }
+                    target={
+                      isConfiguredUrl(githubLink.url) ? '_blank' : undefined
+                    }
+                    rel={
+                      isConfiguredUrl(githubLink.url)
+                        ? 'noreferrer'
+                        : undefined
+                    }
+                    aria-label="GitHub profile"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-md border border-white/12 bg-[#111310] text-xs font-medium text-[#D4D7D0] hover:border-[#C8FF24]/60 hover:text-[#C8FF24] transition-colors"
+                  >
+                    <Github className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>GitHub</span>
+                  </a>
+                )}
+                {linkedinLink && (
+                  <a
+                    href={
+                      isConfiguredUrl(linkedinLink.url)
+                        ? linkedinLink.url
+                        : '#contact'
+                    }
+                    target={
+                      isConfiguredUrl(linkedinLink.url) ? '_blank' : undefined
+                    }
+                    rel={
+                      isConfiguredUrl(linkedinLink.url)
+                        ? 'noreferrer'
+                        : undefined
+                    }
+                    aria-label="LinkedIn profile"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-md border border-white/12 bg-[#111310] text-xs font-medium text-[#D4D7D0] hover:border-[#C8FF24]/60 hover:text-[#C8FF24] transition-colors"
+                  >
+                    <Linkedin className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>LinkedIn</span>
+                  </a>
+                )}
+                {emailLink && (
+                  <a
+                    href={
+                      isConfiguredUrl(emailLink.url)
+                        ? emailLink.url
+                        : '#contact'
+                    }
+                    aria-label="Send email via Gmail"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-md border border-white/12 bg-[#111310] text-xs font-medium text-[#D4D7D0] hover:border-[#C8FF24]/60 hover:text-[#C8FF24] transition-colors"
+                  >
+                    <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Gmail</span>
+                  </a>
+                )}
               </div>
 
               {/* Signature circular neon-lime seal inspired by the reference hero */}

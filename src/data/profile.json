@@ -2,7 +2,7 @@
   "name": "Naveen Lakmal",
   "shortName": "NL",
   "title": "Full Stack Developer",
-  "currentRole": "Trainee Software Engineer",
+  "currentRole": "Associate Software Engineer",
   "company": "MobiOs Private Limited",
   "location": "Sri Lanka",
   "availabilityText": "Open to collaborations & engineering opportunities",
@@ -11,7 +11,7 @@
     "lineTwoPrefix": "Build",
     "lineTwoHighlight": "bold."
   },
-  "heroIntro": "I build modern web applications and practical digital solutions with a passion for clean code, scalable systems, and continuous learning.",
+  "heroIntro": "I build scalable web applications and practical digital solutions, combining clean architecture, intuitive user experiences, and reliable backend systems.",
   "heroQuote": "Practical software starts with clean architecture, thoughtful user interfaces, and reliable data foundations.",
   "portraitImage": "/src/assets/images/naveen_image_gemini2.jpeg",
   "portraitAlt": "Editorial studio portrait of Naveen Lakmal, Full Stack Developer",

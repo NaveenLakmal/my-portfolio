@@ -2,6 +2,7 @@ import { Compass, Layers, MapPin, Server, Database, Cpu } from 'lucide-react';
 import aboutData from '../../data/about.json';
 import SectionHeading from '../common/SectionHeading';
 import FallbackImage from '../common/FallbackImage';
+import StatusDot from '../common/StatusDot';
 import { Reveal, StaggerContainer, StaggerItem } from '../common/MotionPrimitives';
 
 const INTEREST_ICONS = {
@@ -64,7 +65,7 @@ export default function About() {
             <div className="relative rounded-2xl border border-white/10 bg-[#111310] dot-grid-pattern p-6 h-full min-h-[320px] flex flex-col justify-between overflow-hidden">
               <div className="flex items-start justify-between gap-3">
                 <div className="inline-flex items-center gap-2 text-xs text-[#D4D7D0]">
-                  <span className="w-1.5 h-1.5 bg-[#C8FF24]" aria-hidden="true" />
+                  <StatusDot />
                   <span>{aboutData.locationCard.kicker}</span>
                 </div>
                 <div className="w-10 h-10 rounded-xl bg-[#C8FF24]/14 border border-[#C8FF24]/35 text-[#C8FF24] flex items-center justify-center shrink-0">

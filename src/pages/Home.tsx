@@ -30,7 +30,7 @@ export default function Home() {
       />
 
       <main className="flex-1">
-        <Hero onCvAction={() => setCvModalOpen(true)} />
+        <Hero />
         <About />
         <Experience onCvAction={() => setCvModalOpen(true)} />
         <Projects />

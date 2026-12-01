@@ -6,6 +6,7 @@ import projectsData from '../../data/projects.json';
 import { isConfiguredUrl } from '../../utils/portfolioLogic';
 import Button from '../common/Button';
 import FallbackImage from '../common/FallbackImage';
+import StatusDot from '../common/StatusDot';
 import { HealthcareArchitectureGraphic } from '../common/ProjectVisuals';
 import {
   EDITORIAL_EASE,
@@ -33,7 +34,7 @@ export default function Experience({ onCvAction }: ExperienceProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-14 lg:mb-16">
           <Reveal className="lg:col-span-5">
             <div className="inline-flex items-center gap-2.5 text-sm text-[#D4D7D0] mb-4">
-              <span className="w-1.5 h-1.5 bg-[#C8FF24]" aria-hidden="true" />
+              <StatusDot />
               <span>{experienceData.kicker}</span>
             </div>
 

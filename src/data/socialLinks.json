@@ -3,22 +3,22 @@
     {
       "id": "github",
       "label": "GitHub",
-      "handle": "TODO",
-      "url": "",
+      "handle": "@NaveenLakmal",
+      "url": "https://github.com/NaveenLakmal",
       "icon": "Github"
     },
     {
       "id": "linkedin",
       "label": "LinkedIn",
-      "handle": "TODO",
-      "url": "",
+      "handle": "naveen-lakmal",
+      "url": "https://www.linkedin.com/in/naveen-lakmal/",
       "icon": "Linkedin"
     },
     {
       "id": "email",
       "label": "Email",
-      "handle": "TODO",
-      "url": "",
+      "handle": "lakmalnaveen28@gmail.com",
+      "url": "mailto:lakmalnaveen28@gmail.com",
       "icon": "Mail"
     }
   ]

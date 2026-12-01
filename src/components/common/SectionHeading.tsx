@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import StatusDot from './StatusDot';
 
 interface SectionHeadingProps {
   kicker: string;
@@ -24,10 +25,7 @@ export default function SectionHeading({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12 lg:mb-14">
         <div className="lg:col-span-7">
           <div className="inline-flex items-center gap-2.5 text-sm text-[#D4D7D0] mb-4">
-            <span
-              className="w-1.5 h-1.5 bg-[#C8FF24] shrink-0"
-              aria-hidden="true"
-            />
+            <StatusDot />
             <span>{kicker}</span>
           </div>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-[3rem] font-semibold tracking-[-0.03em] leading-[1.08] text-white">
@@ -59,10 +57,7 @@ export default function SectionHeading({
       <div
         className={`inline-flex items-center gap-2.5 text-sm text-[#D4D7D0] mb-4 ${isCentered ? 'justify-center' : ''}`}
       >
-        <span
-          className="w-1.5 h-1.5 bg-[#C8FF24] shrink-0"
-          aria-hidden="true"
-        />
+        <StatusDot />
         <span>{kicker}</span>
       </div>
       <h2 className="font-display text-3xl sm:text-4xl lg:text-[3rem] font-semibold tracking-[-0.03em] leading-[1.08] text-white">

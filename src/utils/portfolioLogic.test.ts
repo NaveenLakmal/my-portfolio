@@ -108,6 +108,6 @@ test('JSON content files contain required authentic Naveen Lakmal details withou
   assert.equal(skillsData.categories.length, 4);
   assert.equal(educationData.institution, 'University of Moratuwa');
   assert.equal(educationData.status, 'Second Year');
-  assert.equal(contactData.email, 'TODO');
+  assert.equal(contactData.email, 'lakmalnaveen28@gmail.com');
   assert.ok(socialLinksData.links.length >= 3);
 });

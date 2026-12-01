@@ -56,6 +56,36 @@
   animation: slow-spin 22s linear infinite;
 }
 
+@keyframes status-pulse {
+  0%,
+  45% {
+    transform: scale(0.65);
+    opacity: 0.35;
+    box-shadow: 0 0 0 0 rgba(200, 255, 36, 0);
+  }
+
+  55%,
+  75% {
+    transform: scale(1);
+    opacity: 1;
+    box-shadow:
+      0 0 8px 1px rgba(200, 255, 36, 0.72),
+      0 0 14px 2px rgba(200, 255, 36, 0.3);
+  }
+
+  85%,
+  100% {
+    transform: scale(0.65);
+    opacity: 0.35;
+    box-shadow: 0 0 0 0 rgba(200, 255, 36, 0);
+  }
+}
+
+.animate-status-pulse {
+  animation: status-pulse 1.35s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
 .hero-radial-glow {
   background: radial-gradient(ellipse 52% 48% at 72% 14%,
       rgba(176, 232, 24, 0.24) 0%,
@@ -107,6 +137,12 @@
 
   .animate-slow-spin {
     animation: none;
+  }
+
+  .animate-status-pulse {
+    animation: none;
+    transform: scale(1);
+    opacity: 1;
   }
 
   *,

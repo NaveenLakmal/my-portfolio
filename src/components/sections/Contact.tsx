@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import StatusDot from '../common/StatusDot';
 import {
   AlertCircle,
   Check,
@@ -100,7 +101,7 @@ export default function Contact() {
               <div className="lg:col-span-5 flex flex-col justify-between gap-8">
                 <div>
                   <div className="inline-flex items-center gap-2.5 text-sm text-[#D4D7D0] mb-4">
-                    <span className="w-1.5 h-1.5 bg-[#C8FF24]" aria-hidden="true" />
+                    <StatusDot />
                     <span>{contactData.kicker}</span>
                   </div>
 
@@ -125,9 +126,12 @@ export default function Contact() {
                     </span>
                     <div>
                       <p className="text-xs text-[#9BA096]">Email</p>
-                      <p className="font-medium text-white">
+                      <a
+                        href={`mailto:${contactData.email}`}
+                        className="font-medium text-white hover:text-[#C8FF24] transition-colors"
+                      >
                         {contactData.email}
-                      </p>
+                      </a>
                     </div>
                   </div>
 

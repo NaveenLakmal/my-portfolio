@@ -3,6 +3,7 @@ import type { ProjectItem } from '../../utils/portfolioLogic';
 import { isConfiguredUrl } from '../../utils/portfolioLogic';
 import FallbackImage from './FallbackImage';
 import { BusSeatMapGraphic } from './ProjectVisuals';
+import StatusDot from './StatusDot';
 
 interface ProjectCardProps {
   project: ProjectItem;
@@ -62,7 +63,7 @@ export default function ProjectCard({
           <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
             <div>
               <div className="flex items-center gap-2.5 text-xs text-[#C8FF24] font-medium mb-3">
-                <span className="w-1.5 h-1.5 bg-[#C8FF24]" aria-hidden="true" />
+                <StatusDot />
                 <span>{project.subtitle}</span>
               </div>
               <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] leading-tight text-white mb-4 group-hover:text-[#C8FF24] transition-colors duration-200">

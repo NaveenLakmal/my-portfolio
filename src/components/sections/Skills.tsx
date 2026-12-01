@@ -3,6 +3,7 @@ import skillsData from '../../data/skills.json';
 import { useSkillsSlideIn } from '../../hooks/useSkillsSlideIn';
 import FallbackImage from '../common/FallbackImage';
 import SkillCard from '../common/SkillCard';
+import StatusDot from '../common/StatusDot';
 import { Reveal } from '../common/MotionPrimitives';
 
 export default function Skills() {
@@ -43,7 +44,7 @@ export default function Skills() {
             <Reveal className="lg:col-span-5 lg:flex lg:flex-col">
               <div className="shrink-0">
                 <div className="inline-flex items-center gap-2.5 text-sm text-[#D4D7D0] mb-4">
-                  <span className="w-1.5 h-1.5 bg-[#C8FF24]" aria-hidden="true" />
+                  <StatusDot />
                   <span>{skillsData.kicker}</span>
                 </div>
 
