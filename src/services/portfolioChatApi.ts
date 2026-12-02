@@ -74,9 +74,9 @@ export function resolveBackendBaseUrl(
     ) {
       return withoutTrailingSlash;
     }
-    const isLocalHost = /^(localhost|127\.0\.0\.1)(:|\/|$)/i.test(
-      withoutTrailingSlash,
-    );
+      const isLocalHost = /^(localhost|127\.0\.0\.1)(:|\/|$)/i.test(
+        withoutTrailingSlash,
+      );
     return `${isLocalHost ? 'http' : 'https'}://${withoutTrailingSlash}`;
   }
   if (options.isDev) {
