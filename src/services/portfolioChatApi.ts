@@ -41,15 +41,59 @@ export class PortfolioChatApiError extends Error {
   }
 }
 
-export function getBackendBaseUrl(): string {
-  const configured = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim();
-  if (configured) {
-    return configured.replace(/\/+$/, '');
+export interface BackendBaseUrlOptions {
+  isDev?: boolean;
+  origin?: string;
+  protocol?: string;
+}
+
+/**
+ * Normalizes `VITE_API_BASE_URL` so bare hostnames (e.g. `api.naveenlakmal.me`)
+ * resolve as absolute origins instead of browser-relative paths on the frontend host.
+ */
+export function resolveBackendBaseUrl(
+  configuredValue: string | undefined,
+  options: BackendBaseUrlOptions = {},
+): string {
+  const trimmed = configuredValue?.trim();
+  if (trimmed) {
+    if (trimmed === '/') {
+      return '';
+    }
+    const withoutTrailingSlash = trimmed.replace(/\/+$/, '');
+    if (withoutTrailingSlash.startsWith('//')) {
+      const protocol =
+        options.protocol === 'http:' || options.protocol === 'https:'
+          ? options.protocol
+          : 'https:';
+      return `${protocol}${withoutTrailingSlash}`;
+    }
+    if (
+      /^https?:\/\//i.test(withoutTrailingSlash) ||
+      withoutTrailingSlash.startsWith('/')
+    ) {
+      return withoutTrailingSlash;
+    }
+    const isLocalHost = /^(localhost|127\.0\.0\.1)(:|\/|$)/i.test(
+      withoutTrailingSlash,
+    );
+    return `${isLocalHost ? 'http' : 'https'}://${withoutTrailingSlash}`;
   }
-  if (import.meta.env.DEV) {
+  if (options.isDev) {
     return 'http://localhost:3000';
   }
-  return typeof window !== 'undefined' ? window.location.origin : '';
+  return options.origin ?? '';
+}
+
+export function getBackendBaseUrl(): string {
+  const env = import.meta.env as
+    | { VITE_API_BASE_URL?: string; DEV?: boolean }
+    | undefined;
+  return resolveBackendBaseUrl(env?.VITE_API_BASE_URL, {
+    isDev: env?.DEV,
+    origin: typeof window !== 'undefined' ? window.location.origin : '',
+    protocol: typeof window !== 'undefined' ? window.location.protocol : undefined,
+  });
 }
 
 async function parseErrorResponse(res: Response): Promise<PortfolioChatApiError> {
