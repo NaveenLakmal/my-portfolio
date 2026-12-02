@@ -2,9 +2,34 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, loadEnv} from 'vite';
+import {resolveBackendBaseUrl} from './src/services/portfolioChatApi.ts';
 
-export default defineConfig(() => {
+export default defineConfig(({mode}) => {
+  const env = loadEnv(mode, process.cwd(), '');
+  const configuredApiBaseUrl =
+    process.env.VITE_API_BASE_URL ?? env.VITE_API_BASE_URL;
+  const proxyTarget = resolveBackendBaseUrl(configuredApiBaseUrl, {
+    isDev: true,
+  });
+  const hasHttpProxyTarget = /^https?:\/\//i.test(proxyTarget);
+
+  const devProxy = hasHttpProxyTarget
+    ? {
+        '/api': {
+          target: proxyTarget,
+          changeOrigin: true,
+          cookieDomainRewrite: '',
+        },
+        '/socket.io': {
+          target: proxyTarget,
+          changeOrigin: true,
+          ws: true,
+          cookieDomainRewrite: '',
+        },
+      }
+    : undefined;
+
   return {
     plugins: [
       react(),
@@ -34,6 +59,7 @@ export default defineConfig(() => {
       },
     },
     server: {
+      proxy: devProxy,
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',

@@ -47,15 +47,32 @@ export interface BackendBaseUrlOptions {
   protocol?: string;
 }
 
+function isCrossOriginUrl(targetUrl: string, origin: string | undefined): boolean {
+  if (!origin || !/^https?:\/\//i.test(targetUrl)) {
+    return false;
+  }
+  try {
+    const targetHost = new URL(targetUrl).hostname.toLowerCase();
+    const originHost = new URL(origin).hostname.toLowerCase();
+    return targetHost !== originHost;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Normalizes `VITE_API_BASE_URL` so bare hostnames (e.g. `api.naveenlakmal.me`)
  * resolve as absolute origins instead of browser-relative paths on the frontend host.
+ * In local dev, cross-origin targets resolve to `''` so requests route through
+ * Vite's same-origin proxy and preserve `SameSite=Lax` session cookies.
  */
 export function resolveBackendBaseUrl(
   configuredValue: string | undefined,
   options: BackendBaseUrlOptions = {},
 ): string {
   const trimmed = configuredValue?.trim();
+  let resolved: string;
+
   if (trimmed) {
     if (trimmed === '/') {
       return '';
@@ -66,23 +83,29 @@ export function resolveBackendBaseUrl(
         options.protocol === 'http:' || options.protocol === 'https:'
           ? options.protocol
           : 'https:';
-      return `${protocol}${withoutTrailingSlash}`;
-    }
-    if (
+      resolved = `${protocol}${withoutTrailingSlash}`;
+    } else if (
       /^https?:\/\//i.test(withoutTrailingSlash) ||
       withoutTrailingSlash.startsWith('/')
     ) {
-      return withoutTrailingSlash;
-    }
+      resolved = withoutTrailingSlash;
+    } else {
       const isLocalHost = /^(localhost|127\.0\.0\.1)(:|\/|$)/i.test(
         withoutTrailingSlash,
       );
-    return `${isLocalHost ? 'http' : 'https'}://${withoutTrailingSlash}`;
+      resolved = `${isLocalHost ? 'http' : 'https'}://${withoutTrailingSlash}`;
+    }
+  } else if (options.isDev) {
+    resolved = 'http://localhost:3000';
+  } else {
+    return options.origin ?? '';
   }
-  if (options.isDev) {
-    return 'http://localhost:3000';
+
+  if (options.isDev && isCrossOriginUrl(resolved, options.origin)) {
+    return '';
   }
-  return options.origin ?? '';
+
+  return resolved;
 }
 
 export function getBackendBaseUrl(): string {

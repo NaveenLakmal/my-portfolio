@@ -74,3 +74,40 @@ test('resolveBackendBaseUrl falls back to localhost in dev and origin in product
     'https://naveenlakmal.me',
   );
 });
+
+test('resolveBackendBaseUrl returns empty string for cross-origin targets in dev so Vite proxy handles cookies', () => {
+  assert.equal(
+    resolveBackendBaseUrl('http://api.naveenlakmal.me/', {
+      isDev: true,
+      origin: 'http://localhost:3001',
+    }),
+    '',
+  );
+  assert.equal(
+    resolveBackendBaseUrl('https://api.naveenlakmal.me/', {
+      isDev: true,
+      origin: 'http://localhost:3001',
+    }),
+    '',
+  );
+  assert.equal(
+    resolveBackendBaseUrl('api.naveenlakmal.me', {
+      isDev: true,
+      origin: 'http://localhost:3001',
+    }),
+    '',
+  );
+  assert.equal(
+    resolveBackendBaseUrl('http://localhost:3000/', {
+      isDev: true,
+      origin: 'http://127.0.0.1:3001',
+    }),
+    '',
+  );
+  assert.equal(
+    resolveBackendBaseUrl('http://api.naveenlakmal.me/', {
+      isDev: true,
+    }),
+    'http://api.naveenlakmal.me',
+  );
+});
