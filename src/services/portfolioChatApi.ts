@@ -86,14 +86,14 @@ export function resolveBackendBaseUrl(
 }
 
 export function getBackendBaseUrl(): string {
-  const env = import.meta.env as
-    | { VITE_API_BASE_URL?: string; DEV?: boolean }
-    | undefined;
-  return resolveBackendBaseUrl(env?.VITE_API_BASE_URL, {
-    isDev: env?.DEV,
-    origin: typeof window !== 'undefined' ? window.location.origin : '',
-    protocol: typeof window !== 'undefined' ? window.location.protocol : undefined,
-  });
+  return resolveBackendBaseUrl(
+    import.meta.env.VITE_API_BASE_URL as string | undefined,
+    {
+      isDev: import.meta.env.DEV,
+      origin: typeof window !== 'undefined' ? window.location.origin : '',
+      protocol: typeof window !== 'undefined' ? window.location.protocol : undefined,
+    },
+  );
 }
 
 async function parseErrorResponse(res: Response): Promise<PortfolioChatApiError> {
