@@ -23,12 +23,14 @@ import {
   Video,
   X,
 } from 'lucide-react';
+import { AnimatePresence } from 'motion/react';
 import profileData from '../../data/profile.json';
 import FallbackImage from '../common/FallbackImage';
 import {
   MAX_PORTFOLIO_MESSAGE_LENGTH,
   usePortfolioChat,
 } from '../../hooks/usePortfolioChat';
+import { useWhatsAppCall } from '../../hooks/useWhatsAppCall';
 import type { PortfolioChatMessage } from '../../services/portfolioChatApi';
 import {
   createInitialMessages,
@@ -36,6 +38,7 @@ import {
   shouldShowMessageTail,
   type ChatMessage,
 } from '../../utils/whatsappChatLogic';
+import WhatsAppCallScreen from './WhatsAppCallScreen';
 
 interface DisplayChatItem {
   id: string;
@@ -135,6 +138,27 @@ export default function WhatsAppChat() {
     retryFailedMessage,
     resetSession,
   } = usePortfolioChat(true);
+
+  const {
+    callState,
+    isCallScreenOpen,
+    isMuted,
+    isSpeakerMuted,
+    durationSeconds,
+    error: callError,
+    endReason,
+    micLevel,
+    remoteLevel,
+    supportsSinkSelection,
+    outputDevices,
+    selectedOutputDeviceId,
+    startCall,
+    toggleMute,
+    toggleSpeaker,
+    selectOutputDevice,
+    hangup,
+    dismissCallScreen,
+  } = useWhatsAppCall();
 
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -253,7 +277,8 @@ export default function WhatsAppChat() {
       className="w-full max-w-[385px] mx-auto lg:mx-0 rounded-[30px] p-[3px] bg-gradient-to-b from-white/16 via-white/8 to-white/12 shadow-[0_24px_70px_rgba(0,0,0,0.68)]"
     >
       <div className="rounded-[27px] overflow-hidden bg-[#0B141A] flex flex-col h-[540px] sm:h-[578px]">
-        {/* WhatsApp Mobile Header */}
+        <div className="relative flex-1 min-h-0 flex flex-col">
+          {/* WhatsApp Mobile Header */}
         <div className="relative z-20 bg-[#0B141A] border-b border-white/[0.06] px-1.5 sm:px-2.5 py-2.5 flex items-center justify-between gap-1 shrink-0">
           <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
             <button
@@ -307,7 +332,10 @@ export default function WhatsAppChat() {
             <button
               type="button"
               aria-label="Voice call"
-              onClick={() => inputRef.current?.focus()}
+              onClick={() => {
+                setMenuOpen(false);
+                void startCall();
+              }}
               className="w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[#E9EDEF] hover:bg-white/8 transition-colors cursor-pointer"
             >
               <Phone
@@ -576,6 +604,38 @@ export default function WhatsAppChat() {
               )}
             </button>
           </form>
+        </div>
+
+          <AnimatePresence>
+            {isCallScreenOpen && (
+              <div className="absolute inset-0 z-30 flex flex-col">
+                <WhatsAppCallScreen
+                  recipientName={profileData.name}
+                  portraitImage={profileData.portraitImage}
+                  shortName={profileData.shortName}
+                  callState={callState}
+                  isMuted={isMuted}
+                  isSpeakerMuted={isSpeakerMuted}
+                  durationSeconds={durationSeconds}
+                  error={callError}
+                  endReason={endReason}
+                  micLevel={micLevel}
+                  remoteLevel={remoteLevel}
+                  supportsSinkSelection={supportsSinkSelection}
+                  outputDevices={outputDevices}
+                  selectedOutputDeviceId={selectedOutputDeviceId}
+                  onToggleMute={toggleMute}
+                  onToggleSpeaker={toggleSpeaker}
+                  onSelectOutputDevice={(deviceId) =>
+                    void selectOutputDevice(deviceId)
+                  }
+                  onHangup={hangup}
+                  onRetry={() => void startCall()}
+                  onClose={dismissCallScreen}
+                />
+              </div>
+            )}
+          </AnimatePresence>
         </div>
 
         {/* Subtle Android Navigation Bar matching reference screenshot */}
