@@ -45,6 +45,7 @@ export interface BackendBaseUrlOptions {
   isDev?: boolean;
   origin?: string;
   protocol?: string;
+  fallbackBaseUrl?: string;
 }
 
 function isCrossOriginUrl(targetUrl: string, origin: string | undefined): boolean {
@@ -58,6 +59,33 @@ function isCrossOriginUrl(targetUrl: string, origin: string | undefined): boolea
   } catch {
     return false;
   }
+}
+
+function normalizeConfiguredUrl(
+  trimmed: string,
+  protocolHint: string | undefined,
+): string {
+  if (trimmed === '/') {
+    return '';
+  }
+  const withoutTrailingSlash = trimmed.replace(/\/+$/, '');
+  if (withoutTrailingSlash.startsWith('//')) {
+    const protocol =
+      protocolHint === 'http:' || protocolHint === 'https:'
+        ? protocolHint
+        : 'https:';
+    return `${protocol}${withoutTrailingSlash}`;
+  }
+  if (
+    /^https?:\/\//i.test(withoutTrailingSlash) ||
+    withoutTrailingSlash.startsWith('/')
+  ) {
+    return withoutTrailingSlash;
+  }
+  const isLocalHost = /^(localhost|127\.0\.0\.1)(:|\/|$)/i.test(
+    withoutTrailingSlash,
+  );
+  return `${isLocalHost ? 'http' : 'https'}://${withoutTrailingSlash}`;
 }
 
 /**
@@ -74,26 +102,9 @@ export function resolveBackendBaseUrl(
   let resolved: string;
 
   if (trimmed) {
-    if (trimmed === '/') {
+    resolved = normalizeConfiguredUrl(trimmed, options.protocol);
+    if (resolved === '' && trimmed === '/') {
       return '';
-    }
-    const withoutTrailingSlash = trimmed.replace(/\/+$/, '');
-    if (withoutTrailingSlash.startsWith('//')) {
-      const protocol =
-        options.protocol === 'http:' || options.protocol === 'https:'
-          ? options.protocol
-          : 'https:';
-      resolved = `${protocol}${withoutTrailingSlash}`;
-    } else if (
-      /^https?:\/\//i.test(withoutTrailingSlash) ||
-      withoutTrailingSlash.startsWith('/')
-    ) {
-      resolved = withoutTrailingSlash;
-    } else {
-      const isLocalHost = /^(localhost|127\.0\.0\.1)(:|\/|$)/i.test(
-        withoutTrailingSlash,
-      );
-      resolved = `${isLocalHost ? 'http' : 'https'}://${withoutTrailingSlash}`;
     }
   } else if (options.isDev) {
     resolved = 'http://localhost:3000';
@@ -108,6 +119,25 @@ export function resolveBackendBaseUrl(
   return resolved;
 }
 
+/**
+ * Normalizes `VITE_VOICE_API_BASE_URL` for the dedicated Voice Backend (`/calling`).
+ * Unlike `resolveBackendBaseUrl`, dev mode never collapses this to `''` because
+ * Vite's `/socket.io` proxy targets the Chat Backend rather than the Voice Backend.
+ */
+export function resolveVoiceBackendBaseUrl(
+  configuredValue: string | undefined,
+  options: BackendBaseUrlOptions = {},
+): string {
+  const trimmed = configuredValue?.trim();
+  if (trimmed) {
+    return normalizeConfiguredUrl(trimmed, options.protocol);
+  }
+  if (options.isDev) {
+    return 'http://localhost:3002';
+  }
+  return options.fallbackBaseUrl ?? options.origin ?? '';
+}
+
 export function getBackendBaseUrl(): string {
   return resolveBackendBaseUrl(
     import.meta.env.VITE_API_BASE_URL as string | undefined,
@@ -115,6 +145,18 @@ export function getBackendBaseUrl(): string {
       isDev: import.meta.env.DEV,
       origin: typeof window !== 'undefined' ? window.location.origin : '',
       protocol: typeof window !== 'undefined' ? window.location.protocol : undefined,
+    },
+  );
+}
+
+export function getVoiceBackendBaseUrl(): string {
+  return resolveVoiceBackendBaseUrl(
+    import.meta.env.VITE_VOICE_API_BASE_URL as string | undefined,
+    {
+      isDev: import.meta.env.DEV,
+      origin: typeof window !== 'undefined' ? window.location.origin : '',
+      protocol: typeof window !== 'undefined' ? window.location.protocol : undefined,
+      fallbackBaseUrl: getBackendBaseUrl(),
     },
   );
 }
@@ -161,6 +203,23 @@ export async function initPortfolioSession(): Promise<PortfolioSessionResponse> 
     throw await parseErrorResponse(res);
   }
   return (await res.json()) as PortfolioSessionResponse;
+}
+
+export async function fetchPortfolioCallToken(): Promise<string | null> {
+  const baseUrl = getBackendBaseUrl();
+  try {
+    const res = await fetch(`${baseUrl}/api/v1/portfolio-chat/call-token`, {
+      method: 'POST',
+      credentials: 'include',
+    });
+    if (!res.ok) return null;
+    const payload = (await res.json()) as { callToken?: unknown };
+    return typeof payload?.callToken === 'string' && payload.callToken.trim()
+      ? payload.callToken.trim()
+      : null;
+  } catch {
+    return null;
+  }
 }
 
 export async function endPortfolioSession(): Promise<void> {

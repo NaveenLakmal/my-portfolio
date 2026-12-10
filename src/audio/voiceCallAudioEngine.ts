@@ -189,6 +189,13 @@ export class VoiceCallAudioEngine {
     this.playbackNode?.port.postMessage({ type: 'flush' });
   }
 
+  async resume(): Promise<void> {
+    if (this.disposed || !this.audioContext) return;
+    if (this.audioContext.state === 'suspended') {
+      await this.audioContext.resume().catch(() => undefined);
+    }
+  }
+
   setMicMuted(muted: boolean): void {
     if (this.mediaStream) {
       for (const track of this.mediaStream.getAudioTracks()) {

@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { resolveBackendBaseUrl } from './portfolioChatApi';
+import {
+  resolveBackendBaseUrl,
+  resolveVoiceBackendBaseUrl,
+} from './portfolioChatApi';
 
 test('resolveBackendBaseUrl strips trailing slashes from explicit URLs', () => {
   assert.equal(
@@ -109,5 +112,44 @@ test('resolveBackendBaseUrl returns empty string for cross-origin targets in dev
       isDev: true,
     }),
     'http://api.naveenlakmal.me',
+  );
+});
+
+test('resolveVoiceBackendBaseUrl resolves dedicated Voice Backend URLs in dev and production', () => {
+  assert.equal(
+    resolveVoiceBackendBaseUrl('http://localhost:3002/', {
+      isDev: true,
+      origin: 'http://localhost:3001',
+    }),
+    'http://localhost:3002',
+  );
+  assert.equal(
+    resolveVoiceBackendBaseUrl('http://localhost:3002/', {
+      isDev: true,
+      origin: 'http://127.0.0.1:3001',
+    }),
+    'http://localhost:3002',
+  );
+  assert.equal(
+    resolveVoiceBackendBaseUrl(undefined, {
+      isDev: true,
+      origin: 'http://localhost:3001',
+    }),
+    'http://localhost:3002',
+  );
+  assert.equal(
+    resolveVoiceBackendBaseUrl('https://voice.naveenlakmal.me/', {
+      isDev: false,
+      origin: 'https://naveenlakmal.me',
+    }),
+    'https://voice.naveenlakmal.me',
+  );
+  assert.equal(
+    resolveVoiceBackendBaseUrl(undefined, {
+      isDev: false,
+      origin: 'https://naveenlakmal.me',
+      fallbackBaseUrl: 'https://api.naveenlakmal.me',
+    }),
+    'https://api.naveenlakmal.me',
   );
 });

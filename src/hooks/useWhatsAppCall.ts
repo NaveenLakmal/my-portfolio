@@ -5,7 +5,8 @@ import {
   type AudioOutputDevice,
 } from '../audio/voiceCallAudioEngine';
 import {
-  getBackendBaseUrl,
+  fetchPortfolioCallToken,
+  getVoiceBackendBaseUrl,
   initPortfolioSession,
 } from '../services/portfolioChatApi';
 
@@ -171,11 +172,12 @@ export function useWhatsAppCall() {
 
   const connectCallingSocket = useCallback(
     async (sessionToken: number): Promise<void> => {
-      const baseUrl = getBackendBaseUrl();
+      const baseUrl = getVoiceBackendBaseUrl();
 
-      const openSocket = () =>
+      const openSocket = (callToken?: string | null) =>
         io(`${baseUrl}/calling`, {
           withCredentials: true,
+          ...(callToken ? { auth: { callToken } } : {}),
           transports: ['websocket', 'polling'],
           reconnection: false,
         });
@@ -206,8 +208,9 @@ export function useWhatsAppCall() {
           if (allowCookieRetry) {
             try {
               await initPortfolioSession();
+              const callToken = await fetchPortfolioCallToken();
               if (callSessionTokenRef.current !== sessionToken) return;
-              const retrySock = openSocket();
+              const retrySock = openSocket(callToken);
               socketRef.current = retrySock;
               attachListeners(retrySock, false);
               return;
@@ -242,9 +245,14 @@ export function useWhatsAppCall() {
           }
 
           if (payload.state === 'connected') {
+            void audioEngineRef.current?.resume();
             updateState('connected');
             startDurationTimer(payload.connectedAt);
             return;
+          }
+
+          if (payload.state === 'connecting') {
+            void audioEngineRef.current?.resume();
           }
 
           if (payload.state === 'ended') {
