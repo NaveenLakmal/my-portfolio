@@ -208,17 +208,23 @@ export default function StitchCharacter() {
       const tanHalfV = Math.tan(vFovRad / 2);
       const tanHalfH = tanHalfV * aspect;
 
-      const isWideDesktop = width >= 1024 && aspect >= 1.15;
-      const requiredHeight = isWideDesktop ? 2.34 : 2.42;
-      const requiredWidth = isWideDesktop ? 2.46 : 2.02;
+      const isWideDesktop = window.innerWidth >= 1024 && width >= 1024 && aspect >= 1.15;
+      const isTablet = !isWideDesktop && width >= 640;
+      const requiredHeight = isWideDesktop ? 2.34 : 2.12;
+      const requiredWidth = isWideDesktop ? 2.46 : 1.9;
       const distY = requiredHeight / 2 / tanHalfV;
       const distX = requiredWidth / 2 / Math.max(tanHalfH, 0.12);
       const distance = Math.max(distY, distX);
 
-      // Keep Stitch slightly smaller while preserving his center-left position & grounded balance
+      // On desktop, keep Stitch slightly left in the full-screen backdrop;
+      // on mobile/tablet, bias slightly right into the open upper background behind the text content
       const visibleHalfH = distance * tanHalfV;
-      const groundedTargetY = THREE.MathUtils.clamp(visibleHalfH - 0.16, 0.82, 1.15);
-      const stageOffsetX = isWideDesktop ? 0.06 : 0.04;
+      const groundedTargetY = THREE.MathUtils.clamp(
+        visibleHalfH - (isWideDesktop ? 0.16 : 0.12),
+        0.8,
+        1.15,
+      );
+      const stageOffsetX = isWideDesktop ? 0.06 : isTablet ? -0.18 : -0.06;
       lookTarget.set(stageOffsetX, groundedTargetY, 0.0);
 
       camera.position.set(stageOffsetX + 0.04, groundedTargetY + 0.07, distance);
@@ -596,7 +602,7 @@ export default function StitchCharacter() {
       {/* Soft bottom vignette so Stitch's grounded silhouette melts cleanly into the Hero floor */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#050505] via-[#050505]/45 to-transparent z-10"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-10 lg:h-24 bg-gradient-to-t from-[#050505] via-[#050505]/45 to-transparent z-10"
       />
 
       {/* Minimal transparent loading & error state */}
