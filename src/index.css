@@ -87,10 +87,27 @@
 }
 
 .hero-radial-glow {
-  background: radial-gradient(ellipse 52% 48% at 72% 14%,
-      rgba(176, 232, 24, 0.24) 0%,
-      rgba(112, 158, 12, 0.1) 42%,
-      rgba(5, 5, 5, 0) 76%);
+  background:
+    radial-gradient(ellipse 52% 48% at 72% 14%,
+      rgba(176, 232, 24, 0.22) 0%,
+      rgba(112, 158, 12, 0.09) 42%,
+      rgba(5, 5, 5, 0) 76%),
+    radial-gradient(ellipse 46% 58% at 48% 56%,
+      rgba(200, 255, 36, 0.14) 0%,
+      rgba(74, 108, 9, 0.08) 44%,
+      rgba(5, 5, 5, 0) 78%);
+}
+
+.stitch-hero-aura {
+  background: radial-gradient(ellipse 54% 62% at 48% 54%,
+      rgba(200, 255, 36, 0.16) 0%,
+      rgba(92, 134, 14, 0.09) 40%,
+      rgba(5, 5, 5, 0) 74%);
+}
+
+.stitch-dot-vignette {
+  -webkit-mask-image: radial-gradient(ellipse 56% 58% at 48% 54%, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.3) 48%, transparent 76%);
+  mask-image: radial-gradient(ellipse 56% 58% at 48% 54%, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.3) 48%, transparent 76%);
 }
 
 .section-olive-card {
